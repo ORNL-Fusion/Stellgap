@@ -852,7 +852,7 @@ c
 c   Make spline fits and fill in fine_radius_scale arrays
 c
       do ir=1,irads
-        rho(ir) = nsurf(ir)/nsurf(irads)
+        rho(ir) = (nsurf(ir) - 1)/nsurf(irads)
 c	 write(*,*) rho(ir)
       end do
       
