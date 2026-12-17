@@ -6,7 +6,7 @@ The workflow is as follows:
 
 (a) prepare a VMEC equilibrium for the case of interest
 
-(b) Run xbooz_xform (from Stellopt code suite) to convert from VMEC coordinates to Boozer coordinates. This run needs the in_booz.* file, which tells it what range of m/n modes to use and the selected surfaces to use from the VMEC run. Typically, the first and last of the VMEC surfaces are removed, because they can sometimes have noisy data.
+(b) Run xbooz_xform (from Stellopt code suite) to convert from VMEC coordinates to Boozer coordinates. This run needs the in_booz.* file, which tells it what range of m/n modes to use and the selected surfaces to use from the VMEC run. Keep all surfaces in the list, up to the last one: xmetric places each full surface between two neighbouring half surfaces of boozmn, so the outermost full surface needs the last half surface, and xmetric only warns when it is missing.
 
 (c) Using the boozmn.* file produced in (b), run xmetric_ver* to extract needed data and calculate the metric elements used in the continuum calculation. This produces a file called tae_data_boozer which is used as input for xstgap.
 
