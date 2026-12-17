@@ -755,7 +755,7 @@ C-----------------------------------------------------------------------
 C     Make RHO array
 C-----------------------------------------------------------------------
       do ir=1,irads
-        rho(ir) = nsurf(ir)/nsurf(irads)
+        rho(ir) = (nsurf(ir) - 1)/nsurf(irads)
       end do
       IF (mype .eq. 0) THEN
         WRITE(6,'(A)')      '-----  Constructing Splines  -----'
