@@ -401,8 +401,8 @@ C-----------------------------------------------------------------------
         toroidal: do kz = 1,izeta
           poloidal: do kt = 1,itheta
             lf = lf + 1
-            thetang = twopi*dble(kt-1)/dble(itheta-1)
-            zetang = twopi*dble(kz-1)/(dble(nfp)*dble(izeta-1))
+            thetang = twopi*dble(kt-1)/dble(itheta)
+            zetang = twopi*dble(kz-1)/(dble(nfp)*dble(izeta))
 !...        initialize for Fourier inversion
             bfield(lf,ks) = zero
             bfieldze(lf,ks) = zero
@@ -484,7 +484,7 @@ C-----------------------------------------------------------------------
             if (ks .eq. nsd-1 .and. surf_compute) then
               surf_area_element = sqrt(gttsub*gzzsub - gtzsub*gtzsub)
               surf_area_total = surf_area_total + surf_area_element
-     1                    *(twopi**2)/(dble(itheta-1)*dble(izeta-1))
+     1                    *(twopi**2)/(dble(itheta)*dble(izeta))
               write(47,'(3e16.8)') zetang,thetang,surf_area_element
             endif
        
