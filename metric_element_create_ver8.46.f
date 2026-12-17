@@ -508,7 +508,7 @@ C-----------------------------------------------------------------------
             gzssup = gszsup(lf,ks)
             gtzsup(lf,ks) = (gstsub*gzssub-gsssub*gztsub)*rjac2i
             gztsup = gtzsup(lf,ks)
-            brho(lf,ks) = -(gstsup(lf,ks)*jtorc + gszsup(lf,ks)*jpolc)
+            brho(lf,ks) = (gstsup(lf,ks)*jtorc - gszsup(lf,ks)*jpolc)
      1                     /gsssup(lf,ks)
 
 !...        Consistency test:
